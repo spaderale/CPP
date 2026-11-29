@@ -6,13 +6,13 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 22:57:15 by abroslav          #+#    #+#             */
-/*   Updated: 2026/11/29 00:33:27 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/11/29 01:20:07 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "HumanA.hpp"
 
-HumanA::HumanA(std::string name, Weapon &Weapon) : name(name), weapon(weapon)
+HumanA::HumanA(std::string name, Weapon &weapon) : name(name), weapon(weapon)
 {
 }
 

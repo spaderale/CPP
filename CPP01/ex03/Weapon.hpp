@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 22:50:55 by abroslav          #+#    #+#             */
-/*   Updated: 2026/11/26 22:53:43 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/11/29 01:10:45 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #define WEAPON_HPP
 
 #include <iostream>
-#include <stream>
+#include <sstream>
 
 class Weapon
 {
