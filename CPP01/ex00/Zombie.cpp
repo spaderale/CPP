@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:23:11 by abroslav          #+#    #+#             */
-/*   Updated: 2026/11/24 21:26:54 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/11/29 14:26:50 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 Zombie::Zombie(std::string name)
 {
 	this->name = name;
-	std::cout << "default constructor called" << std::endl;
+	std::cout << "Zombie constructor called for " << name << std::endl;
 }
 
 Zombie::~Zombie()

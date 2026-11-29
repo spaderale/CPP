@@ -3,17 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   Zombie.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abroslav <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: abroslav <abroslav@student.42lisboa.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/25 21:23:43 by abroslav          #+#    #+#             */
-/*   Updated: 2026/11/25 21:31:51 by abroslav         ###   ########.fr       */
+/*   Created: 2026/11/29 14:18:04 by abroslav          #+#    #+#             */
+/*   Updated: 2026/11/29 14:23:23 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef ZOMBIE_HPP
 #define ZOMBIE_HPP
 
-#include <sstream>
 #include <iostream>
 #include <string>
 
@@ -23,10 +22,10 @@ class Zombie
 		std::string name;
 
 	public:
-		Zombie(std::string &name);
+		Zombie(const std::string &name);
 		Zombie();
 		~Zombie();
-		void	setName(std::string &name);
+		void	setName(const std::string &name);
 		void	announce(void);
 };
 

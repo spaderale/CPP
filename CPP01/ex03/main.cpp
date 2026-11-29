@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:56:34 by abroslav          #+#    #+#             */
-/*   Updated: 2026/11/29 01:04:55 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/11/29 13:28:56 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,20 +16,21 @@
 
 int	main()
 {
-	{
-		Weapon club = Weapon("Weapon club testA");
-		HumanA jhonsnow("JhonSnow", club);
+	{						//arma obrigatoria, passada no constrctr
+		Weapon snow("snow storm");
+		HumanA jhonsnow("JhonSnow", snow);
 		jhonsnow.attack();
-		club.setType("club set type test");
-		jhonsnow.attack();
+		snow.setType("snowflakes");
+		jhonsnow.attack();	//reflete mudança - ref
 	}
-	{
-		Weapon club = Weapon("Weapon club testB");
+	{						//começa sem arma e recebe dps
+		Weapon dragon("Dragon fire");
 		HumanB daenerys("Daenerys");
-		daenerys.setWeapon(club);
 		daenerys.attack();
-		club.setType("Some other type of club B");
-		daenerys.attack();
+		daenerys.setWeapon(dragon);
+		daenerys.attack();	//ataca com o dragão
+		dragon.setType("Old dragon");
+		daenerys.attack();	//mudança - ponteiro para mesma arma
 	}
 	return(0);
 }

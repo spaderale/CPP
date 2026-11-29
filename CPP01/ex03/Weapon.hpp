@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 22:50:55 by abroslav          #+#    #+#             */
-/*   Updated: 2026/11/29 01:10:45 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/11/29 13:11:05 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,10 @@
 class Weapon
 {
 	private:
-		std::string type;
+		std::string _type;
 
 	public:
 		Weapon(std::string type);
-		Weapon();
 		~Weapon();
 		
 		void	setType(std::string name);

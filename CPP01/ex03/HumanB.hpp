@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:52:46 by abroslav          #+#    #+#             */
-/*   Updated: 2026/11/29 01:24:28 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/11/29 13:17:42 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,13 @@
 class HumanB
 {
 	private:
-		std::string name;
+		std::string _name;
+		Weapon		*_weapon;	//ptr: pode ser NULL
+	
 	public:
 		HumanB(std::string name);
 		~HumanB();
-		Weapon *Weapon;
+		
 		void	attack();
 		void	setWeapon(Weapon &weapon);
 };

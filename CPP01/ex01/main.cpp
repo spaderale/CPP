@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 20:19:27 by abroslav          #+#    #+#             */
-/*   Updated: 2026/11/25 21:14:47 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/11/29 14:24:28 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,10 @@
 
 int	main(void)
 {
-	int n = 10;
+	const int 	n = 10;
+	const std::string name = "zuzu";
 
-	Zombie* horde = zombieHorde(n, "aaa");
+	Zombie* horde = zombieHorde(n, name);
 	
 	for (int i = 0; i < n; i++)
 	{ horde[i].announce(); }

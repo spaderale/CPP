@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:31:00 by abroslav          #+#    #+#             */
-/*   Updated: 2026/11/24 21:32:21 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/11/29 14:27:35 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,6 @@
 
 void	randomChump(std::string name)
 {
-	Zombie zombie = Zombie(name);
+	Zombie zombie(name);
 	zombie.announce();
 }
