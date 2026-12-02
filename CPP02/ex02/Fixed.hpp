@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 07:26:53 by abroslav          #+#    #+#             */
-/*   Updated: 2026/12/02 08:49:31 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:29:42 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,13 @@
 #define FIXED_HPP
 
 #include <ostream>
+#include <cmath>
+#include <iostream>
+
 
 class Fixed
 {
-	private:
+	public:
 		Fixed();
 		Fixed(int const intNb);
 		Fixed(float const floatNb);
@@ -42,15 +45,15 @@ class Fixed
 		Fixed	operator*(Fixed const &n) const;
 		Fixed	operator/(Fixed const &n) const;
 
-		Fixed	operator++();
-		Fixed	operator--();
-		Fixed&	operator++(int);
-		Fixed&	operator--(int);
+		Fixed&	operator++();
+		Fixed&	operator--();
+		Fixed	operator++(int);
+		Fixed	operator--(int);
 
-		static &Fixed		min(Fixed &n, Fixed &i);
-		static &fixed		max(Fixed &n, Fixed &i);
-		static Fixed const	min(Fixed const &n, Fixed const &i);
-		static Fixed const	max(Fixed const &n, Fixed const &i);
+		static Fixed&		min(Fixed &n, Fixed &i);
+		static Fixed&		max(Fixed &n, Fixed &i);
+		static Fixed const&	min(Fixed const &n, Fixed const &i);
+		static Fixed const&	max(Fixed const &n, Fixed const &i);
 
 	private:
 		int			_value;
@@ -60,4 +63,4 @@ class Fixed
 
 std::ostream& operator<<(std::ostream &output, Fixed const &n);
 
-
+#endif

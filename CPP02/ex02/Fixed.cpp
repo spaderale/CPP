@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 06:50:21 by abroslav          #+#    #+#             */
-/*   Updated: 2026/12/02 07:26:43 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:28:56 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,12 @@ Fixed::Fixed() : _value(0)
 	std::cout << "Default constructor called" << std::endl;
 }
 
-Fixed::Fixed(int const intNb) : _value(nbr * (1 << _swipBits))
+Fixed::Fixed(int const intNb) : _value(intNb * (1 << _swapBits))
 {
 	std::cout << "Int constructor called" << std::endl;
 }
 
-Fixed::Fixed(float const floatNb) : _value(static_cast<int>(roundf(floatNb * (1 << _swipBits))))
+Fixed::Fixed(float const floatNb) : _value(static_cast<int>(roundf(floatNb * (1 << _swapBits))))
 {
 	std::cout << "Float constructor called" << std::endl;
 }
@@ -52,10 +52,10 @@ void	Fixed::setRawBits(int const raw)
 {	this->_value = raw; }
 
 float	Fixed::toFloat() const
-{	return static_cast<float>(this->_value) / (1 << swapBits); }
+{	return static_cast<float>(this->_value) / (1 << _swapBits); }
 
 int	Fixed::toInt() const
-{	return this->_value / (1 << swapBits); }
+{	return this->_value / (1 << _swapBits); }
 
 bool	Fixed::operator>(Fixed const &n) const
 { 	return this->_value > n._value;	}
@@ -90,7 +90,7 @@ Fixed	Fixed::operator-(Fixed const &n) const
 }
 
 Fixed	Fixed::operator*(Fixed const &n) const
-{	return Fixet(this->toFloat() * n.toFloat()); }
+{	return Fixed(this->toFloat() * n.toFloat()); }
 
 Fixed	Fixed::operator/(Fixed const &n) const
 {	return Fixed(this->toFloat() / n.toFloat()); }
@@ -124,8 +124,8 @@ Fixed	Fixed::operator--(int)
 Fixed&	Fixed::min(Fixed &n, Fixed &i) { return (n < i) ? n : i; }
 Fixed&	Fixed::max(Fixed &n, Fixed &i) { return (n > i) ? n : i; }
 
-Fixed const &Fixed::min(Fixed const &n, Fixed const &i) { return (n < i) ? n : i; }
-Fixed const &Fixed::max(Fixed const &n, Fixed const &i) { return (n > i) ? n : i; }
+Fixed const& Fixed::min(Fixed const &n, Fixed const &i) { return (n < i) ? n : i; }
+Fixed const& Fixed::max(Fixed const &n, Fixed const &i) { return (n > i) ? n : i; }
 
 std::ostream& operator<<(std::ostream &output, Fixed const &n)
 {
