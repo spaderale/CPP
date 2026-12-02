@@ -6,46 +6,43 @@
 /*   By: abroslav <abroslav@students.42lisboa.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:54:25 by abroslav          #+#    #+#             */
-/*   Updated: 2026/12/01 22:45:30 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/12/01 23:38:42 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Fixed.hpp"
 
 
-Fixed::Fixed()
+Fixed::Fixed() : _value(0)
 {
-	std::cout << "Constructor called" << std::endl;
-	this->_value = 0;
+    std::cout << "Default constructor called" << std::endl;
 }
 
-Fixed::~Fixed()
+Fixed::Fixed(const Fixed& otherObjc) : _value(otherObjc._value)
 {
-        std::cout << "Destructor called" << std::endl;
-}
-
-
-Fixed::Fixed(const Fixed& otherObjc)
-{
-	std::cout << "Copy constructor called" << std::endl;
-	*this = otherObjc;
+    std::cout << "Copy constructor called" << std::endl;
 }
 
 Fixed& Fixed::operator=(const Fixed& otherObjc)
 {
-	std::cout << "Copy assignment operator called" << std::endl;
-	
-	this->_value = otherObjc.getRawBits();
-	return (*this);
+    std::cout << "Copy assignment operator called" << std::endl;
+    if (this != &otherObjc)                  // boa prática: proteção contra auto-atribuição
+        this->_value = otherObjc.getRawBits();
+    return (*this);
 }
 
-int	Fixed::getRawBits(void) const
+Fixed::~Fixed()
 {
-	std::cout << "getRawBits member function called" << std::endl;
-	return (this->_value);
+    std::cout << "Destructor called" << std::endl;
 }
 
-void	Fixed::setRawBits(int const raw)
+int Fixed::getRawBits(void) const
 {
-	this->_value = raw;
+    std::cout << "getRawBits member function called" << std::endl;
+    return (this->_value);
+}
+
+void Fixed::setRawBits(int const raw)
+{
+    this->_value = raw;
 }
