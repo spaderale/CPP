@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 06:50:21 by abroslav          #+#    #+#             */
-/*   Updated: 2026/12/02 11:28:56 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:51:36 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,7 @@ Fixed	Fixed::operator*(Fixed const &n) const
 Fixed	Fixed::operator/(Fixed const &n) const
 {	return Fixed(this->toFloat() / n.toFloat()); }
 
-Fixed&	Fixed::operator++()
+Fixed&	Fixed::operator++()	//Pre incremento. soma 1 e retorna a referencia ao proprio obj
 {
 	++this->_value;
 	return *this;
@@ -107,7 +107,7 @@ Fixed&	Fixed::operator--()
 	return *this;
 }
 
-Fixed	Fixed::operator++(int) 
+Fixed	Fixed::operator++(int) //pos incremento. Cria uma copia, incrementa o original e retorna a copia antiga
 {
 	Fixed tmp(*this);
 	++this->_value;
