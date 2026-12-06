@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 19:44:26 by abroslav          #+#    #+#             */
-/*   Updated: 2026/12/03 20:01:01 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/12/06 19:25:31 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 #define CLAPTRAP_HPP
 
 #include <ostream>
+#include <string>
+
 
 class ClapTrap
 {
@@ -28,9 +30,18 @@ class ClapTrap
 		ClapTrap();
 		~ClapTrap();
 		ClapTrap(std::string name);
+		ClapTrap& operator=(const ClapTrap& other);
+		ClapTrap(const ClapTrap& other);
 
 		void	attack(const std::string& target);
 		void	takeDamage(unsigned int amount);
 		void	beRepaired(unsigned int amount);
 
+		unsigned int	getHitPoints(void) const;
+		unsigned int	getEnergyPoints(void) const;
+		unsigned int	getAttackDamage(void) const;
+		bool		isAlive(void) const;
+
 };
+
+#endif
