@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 19:53:32 by abroslav          #+#    #+#             */
-/*   Updated: 2026/12/06 19:22:31 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/12/08 12:23:53 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ ClapTrap::~ClapTrap()
 	std::cout << "ClapTrap " << this->name << " destroyed" << std::endl;
 }
 
+//Protegido contra auto atribuicao
 ClapTrap& ClapTrap::operator=(const ClapTrap& other)
 {
 	if (this != &other)
@@ -51,6 +52,7 @@ ClapTrap& ClapTrap::operator=(const ClapTrap& other)
 	return (*this);
 }
 
+//Cpy Ctor: copia os 4 atributos do original
 ClapTrap::ClapTrap(const ClapTrap& other)
 {
 	this->name = other.name;
@@ -65,12 +67,14 @@ void	ClapTrap::attack(const std::string& target)
 {
 	if (this->energyPoints == 0)
 	{
-		std::cout << "ClapTrap " << this->name << " can't attack without energy" << std::endl;
+		std::cout << "ClapTrap " << this->name 
+			<< " can't attack without energy" << std::endl;
 		return ;
 	}
 	if (this->hitPoints == 0)
 	{
-		std::cout << "Claptrap " << this->name << " can't attack without points" << std::endl;
+		std::cout << "Claptrap " << this->name 
+			<< " can't attack without hit points" << std::endl;
 		return ;
 	}
 	this->energyPoints--;
@@ -95,18 +99,19 @@ void	ClapTrap::takeDamage(unsigned int amount)
 		" points of damage!\nPoints left: " << this->hitPoints << std::endl;
 }
 
+//Sobe HP - custa 1 energy - morto não poder reparado
 void	ClapTrap::beRepaired(unsigned int amount)
 {
 	if (this->hitPoints == 0)
 	{
-		std::cout << "Claptrap " << this->name << " can't be repaired! Alread dead" 
-			<< std::endl;
+		std::cout << "Claptrap " << this->name 
+			<< " can't be repaired! Already dead" << std::endl;
 		return ;
 	}
 	if (this->energyPoints == 0)
 	{
-		std::cout << "ClapTrap " << this->name << " can't be repaired without energy points"
-			<<std::endl;
+		std::cout << "ClapTrap " << this->name 
+			<< " can't be repaired without energy points" << std::endl;
 		return ;
 	}
 
@@ -120,4 +125,4 @@ unsigned int	ClapTrap::getHitPoints(void) const { return (this->hitPoints); }
 unsigned int	ClapTrap::getEnergyPoints(void) const { return (this->energyPoints); }
 unsigned int	ClapTrap::getAttackDamage(void) const { return (this->attackDamage); }
 
-bool	ClapTrap::isAlive(void) const { return (this->hitPoints > 0); }
+bool		ClapTrap::isAlive(void) const { return (this->hitPoints > 0); }

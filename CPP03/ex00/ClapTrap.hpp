@@ -6,14 +6,14 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 19:44:26 by abroslav          #+#    #+#             */
-/*   Updated: 2026/12/06 19:25:31 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:52:54 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CLAPTRAP_HPP
 #define CLAPTRAP_HPP
 
-#include <ostream>
+#include <iostream>
 #include <string>
 
 
@@ -40,7 +40,6 @@ class ClapTrap
 		unsigned int	getHitPoints(void) const;
 		unsigned int	getEnergyPoints(void) const;
 		unsigned int	getAttackDamage(void) const;
-		bool		isAlive(void) const;
 
 };
 

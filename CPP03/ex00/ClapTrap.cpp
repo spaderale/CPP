@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 19:53:32 by abroslav          #+#    #+#             */
-/*   Updated: 2026/12/06 19:22:31 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:52:46 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,12 +65,14 @@ void	ClapTrap::attack(const std::string& target)
 {
 	if (this->energyPoints == 0)
 	{
-		std::cout << "ClapTrap " << this->name << " can't attack without energy" << std::endl;
+		std::cout << "ClapTrap " << this->name 
+			<< " can't attack without energy" << std::endl;
 		return ;
 	}
 	if (this->hitPoints == 0)
 	{
-		std::cout << "Claptrap " << this->name << " can't attack without points" << std::endl;
+		std::cout << "Claptrap " << this->name 
+			<< " can't attack without hit points" << std::endl;
 		return ;
 	}
 	this->energyPoints--;
@@ -99,14 +101,14 @@ void	ClapTrap::beRepaired(unsigned int amount)
 {
 	if (this->hitPoints == 0)
 	{
-		std::cout << "Claptrap " << this->name << " can't be repaired! Alread dead" 
-			<< std::endl;
+		std::cout << "Claptrap " << this->name 
+			<< " can't be repaired! Already dead" << std::endl;
 		return ;
 	}
 	if (this->energyPoints == 0)
 	{
-		std::cout << "ClapTrap " << this->name << " can't be repaired without energy points"
-			<<std::endl;
+		std::cout << "ClapTrap " << this->name 
+			<< " can't be repaired without energy points" <<std::endl;
 		return ;
 	}
 
@@ -119,5 +121,3 @@ void	ClapTrap::beRepaired(unsigned int amount)
 unsigned int	ClapTrap::getHitPoints(void) const { return (this->hitPoints); }
 unsigned int	ClapTrap::getEnergyPoints(void) const { return (this->energyPoints); }
 unsigned int	ClapTrap::getAttackDamage(void) const { return (this->attackDamage); }
-
-bool	ClapTrap::isAlive(void) const { return (this->hitPoints > 0); }

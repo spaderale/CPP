@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 20:29:45 by abroslav          #+#    #+#             */
-/*   Updated: 2026/12/06 21:53:00 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:47:36 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ ScavTrap::ScavTrap() : ClapTrap()
 	this->attackDamage = 20;
 }
 
+//Parametrizado - passa o nome a claptrap
 ScavTrap::ScavTrap(const std::string& name) : ClapTrap(name)
 {
 	std::cout << "ScavTrap parameterzied constructor called" << std::endl;
@@ -31,34 +32,43 @@ ScavTrap::ScavTrap(const std::string& name) : ClapTrap(name)
 	this->attackDamage = 20;
 }
 
+//Cpy Ctor: chama cpy ctor de claptrap copiando a parte herdada
 ScavTrap::ScavTrap(const ScavTrap& other) : ClapTrap(other)
 {	std::cout << "ScavTrap copy constructor called" << std::endl; }
 
+
+//reutiliza do claptrap para os atributos herdados
 ScavTrap& ScavTrap::operator=(const ScavTrap& other)
 {
-	std::cout << "ScavTrap assignment operator called" << std::endl;
-
 	if (this != &other)
 		ClapTrap::operator=(other);
+
+	std::cout << "ScavTrap assignment operator called" << std::endl;
 	return (*this);
 }
 
 ScavTrap::~ScavTrap() { std::cout << "ScavTrap destructor called" << std::endl; }
 
 void	ScavTrap::guardGate()
-{	std::cout << "ScavTrap " << this->name << " is now in Gate keeper mode" 
-		<< std::endl; }
+{	std::cout << "ScavTrap " << this->name 
+		<< " is now in Gate keeper mode" << std::endl;
+}
 
 void	ScavTrap::attack(const std::string& target)
 {
-	if (this->hitPoints > 0 && this->energyPoints > 0)
+	if (this->energyPoints == 0)
 	{
-		std::cout << "ScavTrap " << this->name << " attacks " << target
-			<< ", causing " << this->attackDamage << " points of damage" << std::endl;
-		this->energyPoints--;
+		std::cout << "ScavTrap " << this->name 
+			<< " can't attack without energy" << std::endl;
+		return ;
 	}
-	else
+	if (this->hitPoints == 0)
 	{
-		std::cout << "Scavtrap " << this->name << " is unable to attack" << std::endl;
+		std::cout << "ScavTrap " << this->name 
+			<< " can't attack without hitpoints" << std::endl;
+		return ;
 	}
+	this->energyPoints--;
+	std::cout << "ScavTrap " << this->name << " attacks " << target 
+		<< ", causing " << this->attackDamage << " points of damage" << std::endl;
 }

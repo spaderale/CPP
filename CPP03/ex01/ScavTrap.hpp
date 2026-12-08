@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 21:41:06 by abroslav          #+#    #+#             */
-/*   Updated: 2026/12/06 21:44:08 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/12/08 12:25:12 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 #include "ClapTrap.hpp"
 
-class ScavTrap : public ClapTrap
+class ScavTrap : public ClapTrap	//heranca publica de claptrap
 {
 	public:
 		ScavTrap();

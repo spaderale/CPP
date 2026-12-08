@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 18:45:11 by abroslav          #+#    #+#             */
-/*   Updated: 2026/12/06 20:00:46 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:57:59 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,74 +17,48 @@
 
 int main(void)
 {
-    ClapTrap a("Alpha");
-    ClapTrap b("Beta");
+	std::cout << "==== Construction ====" << std::endl;
+	ClapTrap bob("Bob");
+	ClapTrap defaultBot;
 
-    int round = 1;
-    while (a.isAlive() && b.isAlive() && (a.getEnergyPoints() > 0 || b.getEnergyPoints() > 0))  
-	    // precisas de getters!
-    {
-        std::cout << "\n--- Round " << round++ << " ---" << std::endl;
-        a.attack("Beta");
-        b.takeDamage(1);   // tens de ler o damage do atacante
+	std::cout << "\n==== Attack & Energy ====" << std::endl;
+	bob.attack("Enemy");
+	bob.attack("Enemy");
 
-        if (!b.isAlive())
-            break;
+	std::cout << "\n==== Damage & Death ====" << std::endl;
+	bob.takeDamage(8);
+	bob.beRepaired(5);
+	bob.takeDamage(20); // Deve morrer (HP 0)
+	bob.attack("Enemy"); // Deve recusar (morto)
+	bob.beRepaired(5);   // Deve recusar (morto)
 
-        b.attack("Alpha");
-        a.takeDamage(b.getAttackDamage());
-    }
-    std::cout << "\nGAME OVER" << std::endl;
-
- return(0);
+	std::cout << "\n==== Destruction ====" << std::endl;
+	return (0);
 }
 
 
 /*int	main(void)
 {
-	std::cout << "==== Construction ====" << std::endl;
-	ClapTrap	a("first");
-	ClapTrap	b;
-
-	std::cout << "\n==== Attack ====" << std::endl;
-	a.attack("target_dummy");
-
-	std::cout << "\n===== Take damage ====" <<std::endl;
-	a.takeDamage(4);
-	a.takeDamage(100);
-
-	std::cout << "\n==== Repair ====" << std::endl;
-	a.beRepaired(5);
-	a.beRepaired(3);
-
-	std::cout << "\n=== energy exhaustion ====" << std::endl;
+	std::cout << "==== Energy Exhaustion ====" << std::endl;
+	ClapTrap a("Alpha");
 	for (int i = 0; i < 10; i++)
-		b.attack("spam");
+		a.attack("spam"); 	// Gasta 10 energy
+	a.attack("spam"); 		// 11a tentativa: recusar por falta de energy
+	a.beRepaired(5);  		// Deve recusar por falta de energy
 
-	std::cout << "==== Copyassignement =====" << std::endl;
-	ClapTrap	c(b);
-	ClapTrap	d;
-	d = b;
+	std::cout << "\n==== OCF: Copy & Assign ====" << std::endl;
+	ClapTrap b("Beta");
+	b.takeDamage(4); 		// HP 6
+	ClapTrap c(b);   		// Copy ctor
+	
+	std::cout << "--- Testing copy c ---" << std::endl;
+	c.attack("test"); 		// c tem a sua propria energy (9)
+    
+	ClapTrap d("Delta");
+	d = b;           		// Operator=
+	
+	std::cout << "--- Testing assign d ---" << std::endl;
+	d.beRepaired(1); 		// d tem HP 7 e energy 9
 
-	a.attack("b");
-	b.takeDamage(4);
-	a.beRepaired(4);
-	b.beRepaired(1);
-	b.attack("a");
-	a.takeDamage(5);
-	a.attack("b");
-	b.takeDamage(5);
-	a.beRepaired(1);
-	b.attack("a");
-	a.takeDamage(10);
-
-
-	std::cout << "=== Destruction ====" << std::endl;
-	
-	
-	
-	
-	
-	
 	return (0);
 }*/

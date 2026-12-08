@@ -6,11 +6,11 @@
 #    By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/06 20:12:54 by abroslav          #+#    #+#              #
-#    Updated: 2026/12/06 20:19:08 by abroslav         ###   ########.fr        #
+#    Updated: 2026/12/08 14:58:57 by abroslav         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = clapclap
+NAME = claptrap
 
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
