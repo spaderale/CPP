@@ -6,7 +6,7 @@
 /*   By: abroslav <abroslav@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:47:52 by abroslav          #+#    #+#             */
-/*   Updated: 2026/12/08 18:54:01 by abroslav         ###   ########.fr       */
+/*   Updated: 2026/12/14 21:01:38 by abroslav         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ Dog& Dog::operator=(const Dog& other)
 }
 
 Dog::~Dog()
-{	std::cout << "dog destructor called" << std::endl; }
+{	std::cout << "Dog destructor called" << std::endl; }
 
 void	Dog::makeSound(void) const
 {	std::cout << "Au Au" << std::endl; }
