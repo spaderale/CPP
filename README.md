@@ -23,11 +23,6 @@ Compiled with:
 
 `c++ -Wall -Wextra -Werror -std=c++98`
 
-## Structure
-
-`CPP00/ex00`, `CPP00/ex01`, `CPP00/ex02`  
-`CPP01/ex00` ...  
-`CPP04/ex00`, `CPP04/ex01`, `CPP04/ex02`, `CPP04/ex03`
 
 ## Notes
 
